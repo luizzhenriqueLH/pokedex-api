@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex - Projeto API</title>
+    <!-- Vincula o arquivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Pokédex</h1>
+            <p>Busque um Pokémon pelo nome ou número (ex: pikachu ou 25)</p>
+        </header>
+
+        <!-- Formulário de busca -->
+        <form id="search-form" class="search-box">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Nome ou número..." 
+                required
+                autocomplete="off"
+            >
+            <button type="submit">Buscar</button>
+        </form>
+
+        <!-- Mensagem de erro ou carregamento -->
+        <p id="status-message" class="status-message"></p>
+
+        <!-- Cartão onde os dados vindos da API serão inseridos -->
+        <section id="pokemon-card" class="pokemon-card hidden">
+            <div class="card-header">
+                <span id="pokemon-number">#001</span>
+                <h2 id="pokemon-name">Bulbasaur</h2>
+            </div>
+
+            <div class="image-container">
+                <img id="pokemon-image" src="" alt="Imagem do Pokémon">
+            </div>
+
+            <!-- Tipos do Pokémon (ex: grass, poison) -->
+            <div id="pokemon-types" class="types-container"></div>
+
+            <!-- Estatísticas básicas -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Altura</span>
+                    <span id="pokemon-height" class="stat-value">0.7 m</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Peso</span>
+                    <span id="pokemon-weight" class="stat-value">6.9 kg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botões de navegação para passar para o Pokémon anterior ou próximo -->
+        <div class="navigation-buttons">
+            <button id="prev-btn" type="button">&laquo; Anterior</button>
+            <button id="next-btn" type="button">Próximo &raquo;</button>
+        </div>
+    </main>
+
+    <!-- Vincula o arquivo JavaScript ao final do body para garantir que o HTML carregou antes -->
+    <script src="script.js"></script>
+</body>
+</html>
